@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 20px;">
+    <h1>Вход в аккаунт</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn" style="width: 100%;">Войти</button>
+    </form>
+    
+    <p style="margin-top: 1rem; text-align: center;">
+        Нет аккаунта? <a href="{% url 'users:register' %}">Зарегистрируйтесь</a>
+    </p>
+</div>
+{% endblock %}

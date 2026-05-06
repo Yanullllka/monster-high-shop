@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 20px;">
+    <h1>Оформление заказа</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 1rem;">
+            <label>Адрес доставки</label>
+            <input type="text" name="address" required style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label>Телефон</label>
+            <input type="tel" name="phone" required style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label>Комментарий к заказу</label>
+            <textarea name="comment" rows="3" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%;">Подтвердить заказ</button>
+    </form>
+</div>
+{% endblock %}

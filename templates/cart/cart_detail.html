@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h1>Моя корзина</h1>
+
+{% if cart_items %}
+    <div class="cart-container">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Кукла</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.doll.name }}</td>
+                        <td>{{ item.doll.price }} ₽</td>
+                        <td>
+                            <form method="post" action="{% url 'cart:cart_update' item.doll.id %}" style="display: flex; gap: 0.5rem;">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width: 60px;">
+                                <button type="submit" class="btn-outline">Обновить</button>
+                            </form>
+                        </td>
+                        <td>{{ item.total_price }} ₽</td>
+                        <td>
+                            <a href="{% url 'cart:cart_remove' item.doll.id %}" class="btn-outline" style="background: red; color: white;">Удалить</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="cart-total">
+            <strong>Итого: {{ total_price }} ₽</strong>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: right;">
+            <a href="/" class="btn-outline">Продолжить покупки</a>
+            <a href="{% url 'orders:order_create' %}" class="btn">Оформить заказ</a>
+        </div>
+    </div>
+{% else %}
+    <div style="background: black; padding: 3rem; text-align: center; border-radius: 20px;">
+        <p style="font-size: 1.5rem;">Корзина пуста</p>
+        <p>Добавьте кукол в корзину, чтобы оформить заказ</p>
+        <a href="/" class="btn" style="margin-top: 1rem;">Перейти в каталог</a>
+    </div>
+{% endif %}
+{% endblock %}

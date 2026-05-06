@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Monster High Shop{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #000000;
+            border-bottom: 3px solid #ff1493;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff1493;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .logo:hover {
+            text-shadow: 0 0 10px #ff1493;
+        }
+        
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        
+        .nav a:hover {
+            color: #ff1493;
+            text-shadow: 0 0 5px #ff1493;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: 60vh;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: #111111;
+            border: 1px solid #ff1493;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+            border-color: #ffffff;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff1493;
+            font-size: 3rem;
+            border-bottom: 1px solid #ff1493;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        .product-price {
+            color: #ff1493;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff1493;
+            color: #000000;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        
+        .btn:hover {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 10px #ff1493;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff1493;
+            color: #ff1493;
+        }
+        
+        .btn-outline:hover {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .btn-dark {
+            background: #000000;
+            border: 2px solid #ff1493;
+            color: #ff1493;
+        }
+        
+        .btn-dark:hover {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .collection-filter {
+            background: #111111;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid #ff1493;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        
+        .filter-btn {
+            background: #1a1a1a;
+            padding: 0.4rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+        
+        .filter-btn.active {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .filter-btn:hover {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .search-form input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 2px solid #ff1493;
+            border-radius: 5px;
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .search-form input:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+        
+        .sort-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .doll-detail {
+            background: #111111;
+            border: 2px solid #ff1493;
+            border-radius: 15px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        
+        .doll-image {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0a1a 100%);
+            border-radius: 10px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff1493;
+            font-size: 5rem;
+            border: 1px solid #ff1493;
+        }
+        
+        .doll-price {
+            font-size: 2rem;
+            color: #ff1493;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .in-stock {
+            color: #00ff00;
+            margin: 0.5rem 0;
+        }
+        
+        .out-of-stock {
+            color: #ff0000;
+        }
+        
+        .like-btn {
+            background: transparent;
+            border: 2px solid #ff1493;
+            color: #ff1493;
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+        
+        .like-btn.liked {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .cart-table {
+            width: 100%;
+            background: #111111;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ff1493;
+        }
+        
+        .cart-table th, .cart-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ff1493;
+        }
+        
+        .cart-table th {
+            background: #ff1493;
+            color: #000000;
+        }
+        
+        .cart-total {
+            background: #111111;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: right;
+            font-size: 1.3rem;
+            border: 1px solid #ff1493;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #000000 0%, #1a0a1a 100%);
+            border: 2px solid #ff1493;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+        
+        .hero .btn {
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #ff1493;
+            margin: 2rem 0 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 4px solid #ff1493;
+            padding-left: 1rem;
+        }
+        
+        .footer {
+            background: #000000;
+            border-top: 3px solid #ff1493;
+            color: #666666;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer p {
+            margin: 0.3rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .doll-detail {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px #ff1493; }
+            100% { text-shadow: 0 0 20px #ff1493; }
+        }
+        
+        .glow {
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="logo">🖤 MH SHOP 🎀</a>
+        <div class="nav">
+            <a href="/">ГЛАВНАЯ</a>
+            <a href="/catalog/">КАТАЛОГ</a>
+            <a href="/cart/">КОРЗИНА</a>
+            {% if user.is_authenticated %}
+                <a href="/users/profile/">👤 {{ user.username }}</a>
+                <a href="/users/logout/">ВЫХОД</a>
+            {% else %}
+                <a href="/users/login/">ВХОД</a>
+                <a href="/users/register/">РЕГИСТРАЦИЯ</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <div class="footer">
+        <p>🖤 Monster High Shop — Твой тёмный рай для кукол 🎀</p>
+        <p>© 2024 Все права защищены. Будь собой, будь монстром!</p>
+    </div>
+</body>
+</html>

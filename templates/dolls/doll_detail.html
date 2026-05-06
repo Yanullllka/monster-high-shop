@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ doll.name }}{% endblock %}
+
+{% block content %}
+<div class="doll-detail">
+    <div class="doll-image">
+        🎀
+    </div>
+    <div>
+        <h1>{{ doll.name }}</h1>
+        <p style="color: gray;">Коллекция: {{ doll.collection.name }}</p>
+        
+        <div class="doll-price">{{ doll.price }} ₽</div>
+        
+        <div class="product-description">
+            <h3>Описание:</h3>
+            <p>{{ doll.description }}</p>
+        </div>
+        
+        <div class="in-stock">
+            {% if doll.in_stock %}
+                В наличии
+            {% else %}
+                Нет в наличии
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <a href="{% url 'cart:cart_add' doll.id %}" class="btn">🛒 Добавить в корзину</a>
+            
+            {% if user.is_authenticated %}
+                <a href="{% url 'dolls:toggle_like' doll.slug %}" class="btn {% if user_liked %}like-btn liked{% else %}like-btn{% endif %}">
+                    {% if user_liked %}❤️{% else %}🤍{% endif %} {{ likes_count }}
+                </a>
+            {% else %}
+                <span class="btn-outline" style="padding: 0.5rem 1rem; display: inline-block;">❤️ {{ likes_count }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

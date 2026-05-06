@@ -1,0 +1,45 @@
+# Виртуальное окружение
+venv/
+env/
+ENV/
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Файлы Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Логи и настройки
+*.log
+*.pot
+*.pid
+*.env
+.env.local
+.env.*.local
+
+# Редакторы и IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Медиа и статика (если есть загруженные файлы)
+media/
+staticfiles/
+
+# Миграции (опционально - можно оставить для команды)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Отчёты и временные файлы
+*.pyc
+.coverage
+htmlcov/
+.tox/

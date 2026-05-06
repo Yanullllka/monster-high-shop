@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог кукол Monster High{% endblock %}
+
+{% block content %}
+<h1>Каталог кукол Monster High</h1>
+
+<div class="collection-filter">
+    <h3>🔍 Поиск</h3>
+    <form class="search-form" method="get">
+        <input type="text" name="q" placeholder="Введите название куклы..." value="{{ search_query|default:'' }}">
+        <button type="submit" class="btn">Искать</button>
+    </form>
+</div>
+
+<div class="collection-filter">
+    <h3>Фильтр по коллекциям</h3>
+    <div class="filter-buttons">
+        <a href="?{% if search_query %}q={{ search_query }}&{% endif %}" class="filter-btn {% if not current_collection %}active{% endif %}">Все</a>
+        {% for collection in collections %}
+            <a href="?{% if search_query %}q={{ search_query }}&{% endif %}collection={{ collection.id }}" class="filter-btn {% if current_collection|stringformat:'s' == collection.id|stringformat:'s' %}active{% endif %}">
+                {{ collection.name }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="collection-filter">
+    <h3>Сортировка по цене</h3>
+    <div class="sort-buttons">
+        <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if current_collection %}collection={{ current_collection }}&{% endif %}sort=price_asc" class="btn btn-outline">По возрастанию ↑</a>
+        <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if current_collection %}collection={{ current_collection }}&{% endif %}sort=price_desc" class="btn btn-outline">По убыванию ↓</a>
+    </div>
+</div>
+
+<div class="products-grid">
+    {% for doll in page_obj %}
+        <div class="product-card">
+            <div class="product-image">
+                🎀
+            </div>
+            <div class="product-info">
+                <div class="product-name">{{ doll.name }}</div>
+                <div class="product-price">{{ doll.price }} ₽</div>
+                <p style="color: gray; font-size: 0.8rem;">{{ doll.collection.name }}</p>
+                <div style="margin-top: 1rem;">
+                    <a href="{% url 'dolls:doll_detail' doll.slug %}" class="btn">Подробнее</a>
+                    <a href="{% url 'cart:cart_add' doll.id %}" class="btn btn-outline">В корзину</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Куклы не найдены. Попробуйте изменить параметры поиска.</p>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+    <div class="pagination" style="margin-top: 2rem; text-align: center;">
+        {% if page_obj.has_previous %}
+            <a href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}{% if current_collection %}&collection={{ current_collection }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn">« Первая</a>
+            <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_collection %}&collection={{ current_collection }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn">← Предыдущая</a>
+        {% endif %}
+        
+        <span style="margin: 0 1rem;">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_collection %}&collection={{ current_collection }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn">Следующая →</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}{% if current_collection %}&collection={{ current_collection }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn">Последняя »</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
