@@ -385,7 +385,11 @@
             <a href="/cart/">КОРЗИНА</a>
             {% if user.is_authenticated %}
                 <a href="/users/profile/">👤 {{ user.username }}</a>
-                <a href="/users/logout/">ВЫХОД</a>
+                 <a href="{% url 'users:my_orders' %}"> МОИ ЗАКАЗЫ</a>
+                <form action="{% url 'users:logout' %}" method="post" style="display: inline;">
+    {% csrf_token %}
+    <button type="submit" style="background: none; border: none; color: white; cursor: pointer; font-family: inherit; font-size: 0.9rem;">ВЫХОД</button>
+</form>
             {% else %}
                 <a href="/users/login/">ВХОД</a>
                 <a href="/users/register/">РЕГИСТРАЦИЯ</a>
@@ -400,7 +404,7 @@
     
     <div class="footer">
         <p>🖤 Monster High Shop — Твой тёмный рай для кукол 🎀</p>
-        <p>© 2024 Все права защищены. Будь собой, будь монстром!</p>
+        <p>© 2026 Будь собой, будь монстром!</p>
     </div>
 </body>
 </html>

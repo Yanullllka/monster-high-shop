@@ -22,19 +22,19 @@ for col_data in collections:
         print(f'Добавлена коллекция: {collection.name}')
 
 dolls_data = [
-    {'name': 'Draculaura', 'slug': 'draculaura', 'collection': 'core', 'price': 2999, 'in_stock': True, 'description': 'Дочь Дракулы'},
-    {'name': 'Clawdeen Wolf', 'slug': 'clawdeen-wolf', 'collection': 'core', 'price': 2899, 'in_stock': True, 'description': 'Дочь оборотня'},
-    {'name': 'Frankie Stein', 'slug': 'frankie-stein', 'collection': 'core', 'price': 2799, 'in_stock': True, 'description': 'Дочь Франкенштейна'},
-    {'name': 'Lagoona Blue', 'slug': 'lagoona-blue', 'collection': 'core', 'price': 2999, 'in_stock': True, 'description': 'Морская нимфа'},
-    {'name': 'Spectra Vondergeist', 'slug': 'spectra', 'collection': 'boogeyman', 'price': 3499, 'in_stock': True, 'description': 'Привидение'},
-    {'name': 'Twyla', 'slug': 'twyla', 'collection': 'boogeyman', 'price': 3299, 'in_stock': True, 'description': 'Дочь Песочного человека'},
-    {'name': 'Robecca Steam', 'slug': 'robecca', 'collection': 'nightmare-studio', 'price': 3999, 'in_stock': True, 'description': 'Механическая кукла'},
-    {'name': 'Venus McFlytrap', 'slug': 'venus', 'collection': 'sweet-nightmares', 'price': 3199, 'in_stock': True, 'description': 'Дочь растения'},
+    {'name': 'Draculaura', 'slug': 'draculaura', 'collection': 'core', 'price': 350, 'in_stock': True, 'description': 'Дочь Дракулы'},
+    {'name': 'Clawdeen Wolf', 'slug': 'clawdeen-wolf', 'collection': 'core', 'price': 280, 'in_stock': True, 'description': 'Дочь оборотня'},
+    {'name': 'Frankie Stein', 'slug': 'frankie-stein', 'collection': 'core', 'price': 570, 'in_stock': True, 'description': 'Дочь Франкенштейна'},
+    {'name': 'Lagoona Blue', 'slug': 'lagoona-blue', 'collection': 'core', 'price': 420, 'in_stock': True, 'description': 'Морская нимфа'},
+    {'name': 'Spectra Vondergeist', 'slug': 'spectra', 'collection': 'boogeyman', 'price': 300, 'in_stock': True, 'description': 'Привидение'},
+    {'name': 'Twyla', 'slug': 'twyla', 'collection': 'boogeyman', 'price': 270, 'in_stock': True, 'description': 'Дочь Песочного человека'},
+    {'name': 'Robecca Steam', 'slug': 'robecca', 'collection': 'nightmare-studio', 'price': 365, 'in_stock': True, 'description': 'Механическая кукла'},
+    {'name': 'Venus McFlytrap', 'slug': 'venus', 'collection': 'sweet-nightmares', 'price': 510, 'in_stock': True, 'description': 'Дочь растения'},
 ]
 
 for doll_data in dolls_data:
     collection = Collection.objects.get(slug=doll_data['collection'])
-    doll, created = Doll.objects.get_or_create(
+    doll, created = Doll.objects.update_or_create(
         slug=doll_data['slug'],
         defaults={
             'name': doll_data['name'],
@@ -45,6 +45,6 @@ for doll_data in dolls_data:
         }
     )
     if created:
-        print(f'Добавлена кукла: {doll.name} ({doll.collection.name}) - {doll.price}₽')
-
-print(f'\nГотово! Добавлено коллекций: {Collection.objects.count()}, кукол: {Doll.objects.count()}')
+        print(f'Добавлена новая кукла: {doll.name}')
+    else:
+        print(f'Обновлена кукла: {doll.name} - новая цена: {doll.price}₽')

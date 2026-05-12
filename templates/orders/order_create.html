@@ -3,28 +3,250 @@
 {% block title %}Оформление заказа{% endblock %}
 
 {% block content %}
-<div style="max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 20px;">
-    <h1>Оформление заказа</h1>
-    
-    <form method="post">
-        {% csrf_token %}
-        
-        <div style="margin-bottom: 1rem;">
-            <label>Адрес доставки</label>
-            <input type="text" name="address" required style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
-        </div>
-        
-        <div style="margin-bottom: 1rem;">
-            <label>Телефон</label>
-            <input type="tel" name="phone" required style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
-        </div>
-        
-        <div style="margin-bottom: 1rem;">
-            <label>Комментарий к заказу</label>
-            <textarea name="comment" rows="3" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
-        </div>
-        
-        <button type="submit" class="btn" style="width: 100%;">Подтвердить заказ</button>
-    </form>
+<h1>Оформление заказа</h1>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+    <div class="message message-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
 </div>
+{% endif %}
+
+<div class="order-layout">
+    <div class="order-form">
+        <h2>Контактные данные</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-field">
+                <label>{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                <div class="errorlist">
+                    {% for error in field.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn submit-btn">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+        </form>
+        
+       
+    </div>
+    
+    <div class="order-summary">
+        <h2>🛒 Ваш заказ</h2>
+        
+        {% if cart_items %}
+        <div class="order-items">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Кол-во</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            {{ item.doll.name }}<br>
+                            <small class="price-per-item">{{ item.doll.price }} ₽/шт</small>
+                        </td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.total_price }} ₽</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="2"><strong>Итого:</strong></td>
+                        <td><strong class="total-price">{{ total_price }} ₽</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <div class="delivery-info">
+            Доставка осуществляется в течение 3-5 рабочих дней.<br>
+            Оплата при получении.
+        </div>
+        {% else %}
+        <p class="empty-cart">Корзина пуста</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .messages {
+        margin-bottom: 1rem;
+    }
+    
+    .message {
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .message-success {
+        background: #00cc00;
+        color: #000;
+    }
+    
+    .message-error {
+        background: #ff0000;
+        color: #fff;
+    }
+    
+    .message-warning {
+        background: #ffa500;
+        color: #000;
+    }
+    
+    .order-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    .order-form, .order-summary {
+        background: #111111;
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 1px solid #ff1493;
+    }
+    
+    .order-form h2, .order-summary h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        color: #ff1493;
+    }
+    
+    .form-field {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-field label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #ff1493;
+    }
+    
+    .required {
+        color: red;
+    }
+    
+    .form-field input, .form-field textarea, .form-field select {
+        width: 100%;
+        padding: 0.6rem;
+        background: #1a1a1a;
+        border: 1px solid #ff1493;
+        border-radius: 5px;
+        color: #ffffff;
+        font-family: inherit;
+        box-sizing: border-box;
+    }
+    
+    .form-field input:focus, .form-field textarea:focus {
+        outline: none;
+        border-color: #ffffff;
+        box-shadow: 0 0 5px #ff1493;
+    }
+    
+    .help-text {
+        color: #666;
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.8rem;
+    }
+    
+    .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 0.2rem 0 0 0;
+        color: #ff0000;
+        font-size: 0.8rem;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+    
+    .phone-example {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        background: #1a1a1a;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        color: #666;
+    }
+    
+    .order-items {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .order-table th {
+        text-align: left;
+        padding: 0.5rem;
+        border-bottom: 1px solid #ff1493;
+    }
+    
+    .order-table td {
+        padding: 0.5rem;
+        border-bottom: 1px solid #333;
+    }
+    
+    .price-per-item {
+        color: #ff1493;
+        font-size: 0.7rem;
+    }
+    
+    .total-row {
+        border-top: 2px solid #ff1493;
+    }
+    
+    .total-price {
+        color: #ff1493;
+        font-size: 1.1rem;
+    }
+    
+    .delivery-info {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        background: #1a1a1a;
+        border-radius: 8px;
+        font-size: 0.8rem;
+    }
+    
+    .empty-cart {
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+        .order-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 {% endblock %}

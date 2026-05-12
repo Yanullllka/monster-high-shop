@@ -22,12 +22,13 @@ from dolls import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),           # ГЛАВНАЯ СТРАНИЦА
-    path('catalog/', views.catalog, name='catalog'),  # КАТАЛОГ
+    path('', views.home, name='home'),          
+    path('catalog/', views.catalog, name='catalog'), 
     path('users/', include('users.urls')),
     path('cart/', include('cart.urls')),
     path('orders/', include('orders.urls')),
     path('', include('dolls.urls')),
+    path('index/', views.index), 
 ]
 
 if settings.DEBUG:

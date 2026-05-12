@@ -41,7 +41,7 @@
             </div>
             <div class="product-info">
                 <div class="product-name">{{ doll.name }}</div>
-                <div class="product-price">{{ doll.price }} ₽</div>
+                <div class="product-price">{{ doll.price }} руб.</div>
                 <p style="color: gray; font-size: 0.8rem;">{{ doll.collection.name }}</p>
                 <div style="margin-top: 1rem;">
                     <a href="{% url 'dolls:doll_detail' doll.slug %}" class="btn">Подробнее</a>

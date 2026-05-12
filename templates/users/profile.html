@@ -3,17 +3,17 @@
 {% block title %}Личный кабинет{% endblock %}
 
 {% block content %}
-<h1>👤 Личный кабинет</h1>
+<h1>Личный кабинет</h1>
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-    <div style="background: white; padding: 1.5rem; border-radius: 15px;">
+    <div style="background: black; padding: 1.5rem; border-radius: 15px;">
         <h2>Мои данные</h2>
         <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
         <p><strong>Email:</strong> {{ user.email }}</p>
         <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
     </div>
     
-    <div style="background: white; padding: 1.5rem; border-radius: 15px;">
+    <div style="background: black; padding: 1.5rem; border-radius: 15px;">
         <h2>Мои любимые куклы</h2>
         {% if likes %}
             <div class="products-grid" style="margin-top: 1rem;">
@@ -22,7 +22,7 @@
                         <div class="product-image">🎀</div>
                         <div class="product-info">
                             <div class="product-name">{{ like.doll.name }}</div>
-                            <div class="product-price">{{ like.doll.price }} ₽</div>
+                            <div class="product-price">{{ like.doll.price }} руб.</div>
                             <a href="{% url 'dolls:doll_detail' like.doll.slug %}" class="btn">Подробнее</a>
                         </div>
                     </div>
@@ -32,5 +32,8 @@
             <p>У вас пока нет избранных кукол. Поставьте ❤️ понравившимся куклам!</p>
         {% endif %}
     </div>
+</div>
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="{% url 'users:my_orders' %}" class="btn" style="font-size: 1.2rem;">📦 МОИ ЗАКАЗЫ</a>
 </div>
 {% endblock %}

@@ -21,7 +21,7 @@
                 {% for item in cart_items %}
                     <tr>
                         <td>{{ item.doll.name }}</td>
-                        <td>{{ item.doll.price }} ₽</td>
+                        <td>{{ item.doll.price }} руб.</td>
                         <td>
                             <form method="post" action="{% url 'cart:cart_update' item.doll.id %}" style="display: flex; gap: 0.5rem;">
                                 {% csrf_token %}
@@ -29,7 +29,7 @@
                                 <button type="submit" class="btn-outline">Обновить</button>
                             </form>
                         </td>
-                        <td>{{ item.total_price }} ₽</td>
+                        <td>{{ item.total_price }} руб.</td>
                         <td>
                             <a href="{% url 'cart:cart_remove' item.doll.id %}" class="btn-outline" style="background: red; color: white;">Удалить</a>
                         </td>
@@ -39,7 +39,7 @@
         </table>
         
         <div class="cart-total">
-            <strong>Итого: {{ total_price }} ₽</strong>
+            <strong>Итого: {{ total_price }} руб.</strong>
         </div>
         
         <div style="margin-top: 2rem; text-align: right;">

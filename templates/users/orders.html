@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+<h1>Мои заказы</h1>
+
+{% if orders %}
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        {% for order in orders %}
+            <div style="background: #111111; border: 1px solid #ff1493; border-radius: 10px; padding: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <h3 style="color: #ff1493;">Заказ #{{ order.id }}</h3>
+                    <div>
+                        {% if order.status == 'new' %}
+                            <span style="background: #ff1493; color: #000; padding: 0.2rem 0.8rem; border-radius: 20px;">Новый</span>
+                        {% elif order.status == 'processing' %}
+                            <span style="background: #ffa500; color: #000; padding: 0.2rem 0.8rem; border-radius: 20px;">В обработке</span>
+                        {% elif order.status == 'completed' %}
+                            <span style="background: #00cc00; color: #000; padding: 0.2rem 0.8rem; border-radius: 20px;">Выполнен</span>
+                        {% elif order.status == 'cancelled' %}
+                            <span style="background: #ff0000; color: #fff; padding: 0.2rem 0.8rem; border-radius: 20px;">Отменён</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <p><strong>Дата заказа:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                <p><strong>Адрес доставки:</strong> {{ order.address }}</p>
+                <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                {% if order.comment %}
+                    <p><strong>Комментарий:</strong> {{ order.comment }}</p>
+                {% endif %}
+                
+                <div style="margin-top: 1rem;">
+                    <h4>Товары в заказе:</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #ff1493;">
+                                <th style="text-align: left; padding: 0.5rem;">Кукла</th>
+                                <th style="text-align: center; padding: 0.5rem;">Количество</th>
+                                <th style="text-align: right; padding: 0.5rem;">Цена</th>
+                                <th style="text-align: right; padding: 0.5rem;">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 0.5rem;">{{ item.doll.name }}</td>
+                                    <td style="text-align: center; padding: 0.5rem;">{{ item.quantity }}</td>
+                                    <td style="text-align: right; padding: 0.5rem;">{{ item.price }} ₽</td>
+                                    <td style="text-align: right; padding: 0.5rem;">{% widthratio item.price 1 item.quantity %} ₽</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr style="border-top: 2px solid #ff1493;">
+                                <td colspan="3" style="text-align: right; padding: 0.8rem; font-weight: bold;">Итого:</td>
+                                <td style="text-align: right; padding: 0.8rem; font-weight: bold; color: #ff1493;">{{ order.total_price }} ₽</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="background: #111111; border: 1px solid #ff1493; border-radius: 10px; padding: 3rem; text-align: center;">
+        <p style="font-size: 1.5rem;">У вас пока нет заказов</p>
+        <p>Перейдите в <a href="{% url 'catalog' %}" style="color: #ff1493;">каталог</a> и оформите первый заказ!</p>
+    </div>
+{% endif %}
+{% endblock %}
