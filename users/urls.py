@@ -10,4 +10,6 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
     path('profile/', views.profile, name='profile'),
     path('orders/', views.my_orders, name='my_orders'), 
+    path('profile/edit/', views.edit_profile, name='edit_profile'),          
+    path('profile/change-password/', views.change_password, name='change_password'),
 ]
