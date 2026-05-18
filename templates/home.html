@@ -5,7 +5,7 @@
 {% block content %}
 <div class="hero">
     <h1 class="glow">🖤 MONSTER HIGH SHOP 🎀</h1>
-    <p>Добро пожаловать в самый тёмный и стильный магазин кукол Monster High!</p>
+    <p>Добро пожал в самый тёмный и стильный магазин кукол Monster High!</p>
     <p>Только у нас — редкие коллекции, эксклюзивные образы и атмосфера настоящего монстро-стиля.</p>
     <a href="/catalog/" class="btn">🎀 ПОГРУЗИТЬСЯ В КАТАЛОГ 🖤</a>
 </div>
@@ -17,7 +17,11 @@
     {% for doll in new_dolls %}
         <div class="product-card">
             <div class="product-image">
-                🎀
+                {% if doll.image %}
+                    <img src="{{ doll.image.url }}" alt="{{ doll.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                    🎀
+                {% endif %}
             </div>
             <div class="product-info">
                 <div class="product-name">{{ doll.name }}</div>
@@ -39,17 +43,17 @@
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
     <div style="background: #111111; padding: 1.5rem; border: 1px solid #ff1493; border-radius: 10px; text-align: center;">
-        <div style="font-size: 3rem;">🎀</div>
+        
         <h3>ОРИГИНАЛ</h3>
         <p>Только лицензионные куклы Monster High</p>
     </div>
     <div style="background: #111111; padding: 1.5rem; border: 1px solid #ff1493; border-radius: 10px; text-align: center;">
-        <div style="font-size: 3rem;">📦</div>
+        
         <h3>БЫСТРАЯ ДОСТАВКА</h3>
         <p>По всей стране за 3-5 дней</p>
     </div>
     <div style="background: #111111; padding: 1.5rem; border: 1px solid #ff1493; border-radius: 10px; text-align: center;">
-        <div style="font-size: 3rem;">❤️</div>
+        
         <h3>ЛАЙКИ</h3>
         <p>Сохраняй любимых кукол в избранное</p>
     </div>

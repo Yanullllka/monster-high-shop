@@ -63,17 +63,17 @@
                     <tr>
                         <td>
                             {{ item.doll.name }}<br>
-                            <small class="price-per-item">{{ item.doll.price }} ₽/шт</small>
+                            <small class="price-per-item">{{ item.doll.price }} руб./шт</small>
                         </td>
                         <td>{{ item.quantity }}</td>
-                        <td>{{ item.total_price }} ₽</td>
+                        <td>{{ item.total_price }} руб.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
                 <tfoot>
                     <tr class="total-row">
                         <td colspan="2"><strong>Итого:</strong></td>
-                        <td><strong class="total-price">{{ total_price }} ₽</strong></td>
+                        <td><strong class="total-price">{{ total_price }} руб.</strong></td>
                     </tr>
                 </tfoot>
             </table>

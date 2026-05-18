@@ -5,7 +5,11 @@
 {% block content %}
 <div class="doll-detail">
     <div class="doll-image">
-        🎀
+        {% if doll.image %}
+            <img src="{{ doll.image.url }}" alt="{{ doll.name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+        {% else %}
+            🎀
+        {% endif %}
     </div>
     <div>
         <h1>{{ doll.name }}</h1>

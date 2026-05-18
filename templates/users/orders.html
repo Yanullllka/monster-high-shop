@@ -47,15 +47,15 @@
                                 <tr style="border-bottom: 1px solid #333;">
                                     <td style="padding: 0.5rem;">{{ item.doll.name }}</td>
                                     <td style="text-align: center; padding: 0.5rem;">{{ item.quantity }}</td>
-                                    <td style="text-align: right; padding: 0.5rem;">{{ item.price }} ₽</td>
-                                    <td style="text-align: right; padding: 0.5rem;">{% widthratio item.price 1 item.quantity %} ₽</td>
+                                    <td style="text-align: right; padding: 0.5rem;">{{ item.price }} руб.</td>
+                                    <td style="text-align: right; padding: 0.5rem;">{% widthratio item.price 1 item.quantity %} руб.</td>
                                 </tr>
                             {% endfor %}
                         </tbody>
                         <tfoot>
                             <tr style="border-top: 2px solid #ff1493;">
                                 <td colspan="3" style="text-align: right; padding: 0.8rem; font-weight: bold;">Итого:</td>
-                                <td style="text-align: right; padding: 0.8rem; font-weight: bold; color: #ff1493;">{{ order.total_price }} ₽</td>
+                                <td style="text-align: right; padding: 0.8rem; font-weight: bold; color: #ff1493;">{{ order.total_price }} руб.</td>
                             </tr>
                         </tfoot>
                     </table>
