@@ -29,7 +29,6 @@ def profile(request):
 
 @login_required
 def edit_profile(request):
-    """Редактирование имени и email"""
     
     if request.method == 'POST':
         form = UserEditForm(request.POST, instance=request.user)
@@ -47,7 +46,6 @@ def edit_profile(request):
 
 @login_required
 def change_password(request):
-    """Смена пароля"""
     
     if request.method == 'POST':
         form = CustomPasswordChangeForm(request.user, request.POST)
